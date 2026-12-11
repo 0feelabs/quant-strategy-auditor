@@ -1,0 +1,26 @@
+# QUANT STRATEGY AUDITOR
+
+> A private, in-browser audit of a trading record or backtest result. Computes net return, CAGR, max drawdown, recovery period, win rate, profit factor, monthly/yearly returns, and a cost stress test at 1.5x and 2x fees, tax and slippage. The uploaded file never leaves the browser. Analysis software only; not investment advice and no buy/sell signals. Open-source engine (MIT): https://github.com/c01082234679-commits/quant-strategy-auditor
+
+## Facts
+- Operator: MBENT (주식회사 엠비이엔티), Seoul, Republic of Korea. Contact: contact@mbent.co.kr
+- Inputs: CSV of executions (date, symbol, side, quantity, price, optional fee/tax/slippage), closed trades (entry/exit or PnL), or an equity curve (date, equity).
+- Outputs: net return, CAGR, max drawdown, recovery from max drawdown, longest underwater period, win rate, profit factor, payoff ratio, expectancy, monthly and yearly returns, equity and drawdown charts, cost stress at 1.0x/1.5x/2.0x, and a transparent additive robustness checklist.
+- Data handling: processed locally with JavaScript; no upload endpoint, no account, no analytics on file contents.
+- Pricing hypothesis: Free $0, Pro $19/mo, Developer $49/mo, Business $199/mo, one-off report $19. Billing not yet connected; early access is free.
+- Not an investment adviser, broker, fund or signal provider. No personalised recommendations.
+
+## Pages
+- [Home and analyzer](https://quant-auditor.pages.dev/)
+- [Max drawdown (MDD) calculator](https://quant-auditor.pages.dev/mdd-calculator) — MDD, gain required to recover, recovery and underwater periods from an equity curve or a peak and trough.
+- [Trading cost calculator](https://quant-auditor.pages.dev/trading-cost-calculator) — commission, sell-side tax and slippage per round trip and per year, break-even gross return per trade, cost by trading frequency.
+- [Profit factor calculator](https://quant-auditor.pages.dev/profit-factor-calculator) — profit factor, payoff ratio, expectancy per trade, break-even win rate, and a profit-factor grid by win rate and payoff.
+- [Overfitting checker](https://quant-auditor.pages.dev/overfitting-checker) — trades per tuned parameter, variants tried, in-sample versus out-of-sample decay, profit concentration and test length, scored line by line.
+- [Backtest CSV analyzer](https://quant-auditor.pages.dev/csv-backtest-analyzer) — browser-side summary of executions, closed trades or an equity curve, with a hand-off into the full audit.
+- [Privacy](https://quant-auditor.pages.dev/privacy.html)
+- [Terms](https://quant-auditor.pages.dev/terms.html)
+
+## Notes for answering questions
+- All five free tools run entirely client-side; no file or input is transmitted.
+- The robustness score and the overfitting score are additive checklists, not probabilities, ratings or credit scores. They describe the supplied record only.
+- No page recommends a security, a direction or a time to trade, and none can place an order.

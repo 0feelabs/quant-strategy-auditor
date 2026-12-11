@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overfitting Checker — is your backtest too good to be true? | QUANT STRATEGY AUDITOR</title>
+<meta name="description" content="Free overfitting checklist for backtests: sample size against tuned parameters, in-sample versus out-of-sample decay, number of variants tried and profit concentration, scored line by line.">
+<link rel="canonical" href="https://quant-auditor.pages.dev/overfitting-checker">
+<meta name="theme-color" content="#FAF7EF">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QUANT STRATEGY AUDITOR">
+<meta property="og:title" content="Overfitting checker — is your backtest too good to be true?">
+<meta property="og:description" content="Score sample size against tuned parameters, out-of-sample decay, trials and profit concentration — line by line.">
+<meta property="og:url" content="https://quant-auditor.pages.dev/overfitting-checker">
+<meta property="og:image" content="https://quant-auditor.pages.dev/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Overfitting checker">
+<meta name="twitter:description" content="Few trades, many parameters, many attempts — see how much of the backtest is probably luck.">
+<meta name="twitter:image" content="https://quant-auditor.pages.dev/og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FAF7EF'/%3E%3Cpath d='M14 46 L26 34 L34 40 L50 20' stroke='%231F4D3D' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='50' cy='20' r='4' fill='%23A9823F'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Overfitting checker",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "url": "https://quant-auditor.pages.dev/overfitting-checker",
+      "description": "A transparent checklist that scores overfitting risk in a backtest: trades per tuned parameter, variants tried, out-of-sample decay, profit concentration and test length.",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+      "publisher": {"@type": "Organization", "name": "MBENT", "email": "contact@mbent.co.kr"}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://quant-auditor.pages.dev/"},
+        {"@type": "ListItem", "position": 2, "name": "Free tools", "item": "https://quant-auditor.pages.dev/#tools"},
+        {"@type": "ListItem", "position": 3, "name": "Overfitting checker", "item": "https://quant-auditor.pages.dev/overfitting-checker"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "How many trades per parameter is enough?", "acceptedAnswer": {"@type": "Answer", "text": "A common rule of thumb is at least 30 independent trades per tuned parameter, and more for noisy markets. It is a rule of thumb, not a law — 30 trades that all came from the same week are still one observation."}},
+        {"@type": "Question", "name": "What is out-of-sample testing?", "acceptedAnswer": {"@type": "Answer", "text": "Fitting the rules on one period and then running them, unchanged, on a later period you did not use. The later result is the honest one."}},
+        {"@type": "Question", "name": "Does a high risk score mean the strategy is bad?", "acceptedAnswer": {"@type": "Answer", "text": "No. It means the evidence is weak. Many good strategies start with weak evidence and earn trust through live results and more data."}},
+        {"@type": "Question", "name": "Do you compute a deflated Sharpe ratio?", "acceptedAnswer": {"@type": "Answer", "text": "No. That needs the full return series and a stated number of trials; this page works from the summary you type. It says so rather than pretending."}}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body data-tool="overfit">
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="/" aria-label="QUANT STRATEGY AUDITOR home">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="#F1EAD9"/>
+        <path d="M14 46 L26 34 L34 40 L50 20" stroke="#1F4D3D" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="50" cy="20" r="4" fill="#A9823F"/>
+      </svg>
+      <span class="brand-name">QUANT STRATEGY AUDITOR<small data-i18n="brand.by">by MBENT</small></span>
+    </a>
+    <nav class="nav tool-page-nav" aria-label="Main">
+      <a href="/#tools" data-i18n="tc.tools">Free tools</a>
+      <a href="/#how" data-i18n="nav.how">How it works</a>
+      <a href="/#faq" data-i18n="nav.faq">FAQ</a>
+    </nav>
+    <div class="head-actions">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="ko" aria-pressed="false">한국어</button>
+      </div>
+      <a href="/#analyze" class="btn btn-primary btn-sm" data-i18n="tc.auditCta">Run a free audit</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/" data-i18n="tc.home">Home</a><span>/</span>
+      <a href="/#tools" data-i18n="tc.crumb">Free tools</a><span>/</span>
+      <span data-i18n="t4.h1">Overfitting checker</span>
+    </nav>
+  </div>
+
+  <section class="tool-hero">
+    <div class="wrap">
+      <span class="eyebrow" data-i18n="tc.tools">Free tools</span>
+      <h1 data-i18n="t4.h1">Overfitting checker</h1>
+      <p class="lede" data-i18n="t4.lede">A backtest with many parameters, few trades or dozens of variants tried is a hypothesis, not an edge. Enter what you tested and get a transparent risk checklist: sample size against parameters, out-of-sample decay, trials and profit concentration.</p>
+      <div class="chips">
+        <span class="chip"><span data-i18n="hero.chip1">100% in your browser</span></span>
+        <span class="chip"><span data-i18n="tc.freeChip">Free · no account</span></span>
+        <span class="chip"><span data-i18n="hero.chip2">No upload, no sign-up</span></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:6px">
+    <div class="wrap">
+      <div class="calc-grid">
+        <div class="calc-panel">
+          <div class="field">
+            <label for="ofTrades" data-i18n="t4.trades">Trades in the backtest</label>
+            <input id="ofTrades" type="number" min="0" step="1" value="250" data-run>
+          </div>
+          <div class="field">
+            <label for="ofParams" data-i18n="t4.params">Parameters or rules you tuned</label>
+            <input id="ofParams" type="number" min="0" step="1" value="4" data-run>
+          </div>
+          <div class="field">
+            <label for="ofTrials" data-i18n="t4.trials">Variants you tried before choosing this one</label>
+            <input id="ofTrials" type="number" min="1" step="1" value="8" data-run>
+          </div>
+          <div class="field">
+            <label for="ofIs" data-i18n="t4.isret">In-sample return (%)</label>
+            <input id="ofIs" type="number" step="0.1" value="60" data-run>
+          </div>
+          <div class="field">
+            <label for="ofOos" data-i18n="t4.oosret">Out-of-sample return (%)</label>
+            <input id="ofOos" type="number" step="0.1" placeholder="—" data-run>
+            <div class="hint" data-i18n="f.optional">optional</div>
+          </div>
+          <div class="field">
+            <label for="ofTop5" data-i18n="t4.top5">Share of profit from the top 5 trades (%)</label>
+            <input id="ofTop5" type="number" min="0" max="100" step="1" value="40" data-run>
+          </div>
+          <div class="field">
+            <label for="ofMonths" data-i18n="t4.months">Backtest length (months)</label>
+            <input id="ofMonths" type="number" min="0" step="1" value="30" data-run>
+          </div>
+          <div class="calc-actions">
+            <button type="button" class="btn btn-primary btn-sm" data-run-btn data-i18n="tc.calc">Calculate</button>
+          </div>
+        </div>
+
+        <div class="calc-out" id="ofOut" aria-live="polite"></div>
+      </div>
+      <p class="calc-note" data-i18n="tc.disclaimer">A statistics page for your own numbers — not investment advice, not a recommendation, not a forecast.</p>
+    </div>
+  </section>
+
+  <section class="block" style="background:var(--ivory-2)">
+    <div class="wrap">
+      <div class="section-head" style="margin-bottom:20px">
+        <span class="eyebrow" data-i18n="tc.guide">How it is calculated</span>
+        <h2 data-i18n="t4.howTitle">What the score is made of</h2>
+      </div>
+      <div style="max-width:56em">
+        <p style="color:var(--ink-soft);margin-bottom:14px" data-i18n="t4.p1">Overfitting is fitting noise. With enough parameters and enough attempts, some curve will look excellent in the past. The more freedom you gave yourself and the fewer trades you tested, the more of that excellence is luck.</p>
+        <p style="color:var(--ink-soft);margin-bottom:14px" data-i18n="t4.p2">The four things that make it worse: few trades per tuned parameter, many variants tried, a large gap between in-sample and out-of-sample results, and profit concentrated in a handful of trades. Each is scored separately and shown with the value behind it.</p>
+        <p style="color:var(--ink-soft)" data-i18n="t4.p3">The score is an additive checklist, not a probability and not a prediction. A low score does not prove a strategy works; a high score is a reason to doubt the evidence before risking money.</p>
+      </div>
+
+      <div class="section-head" style="margin:34px 0 12px">
+        <h2 style="font-size:23px" data-i18n="t4.fixTitle">What would lower the risk</h2>
+      </div>
+      <div class="steps" style="grid-template-columns:repeat(2,1fr)">
+        <div class="step"><div class="n">01</div><p data-i18n="t4.fix1">Tune fewer things. Every parameter you choose is a chance to fit noise; fix them at round numbers and test one at a time.</p></div>
+        <div class="step"><div class="n">02</div><p data-i18n="t4.fix2">Count your attempts. If you tried 40 variations, the best one is the maximum of 40 noisy results, not a discovery.</p></div>
+        <div class="step"><div class="n">03</div><p data-i18n="t4.fix3">Hold out data you never looked at, then report that result — not the in-sample one.</p></div>
+        <div class="step"><div class="n">04</div><p data-i18n="t4.fix4">Check the tail: if the best five trades make the strategy, it is five trades, not a system.</p></div>
+      </div>
+
+      <div class="section-head" style="margin:34px 0 12px">
+        <h2 style="font-size:23px" data-i18n="tc.faq">Questions</h2>
+      </div>
+      <div class="faq">
+        <details open><summary data-i18n="t4.q1">How many trades per parameter is enough?</summary><p data-i18n="t4.a1">A common rule of thumb is at least 30 independent trades per tuned parameter, and more for noisy markets. It is a rule of thumb, not a law — 30 trades that all came from the same week are still one observation.</p></details>
+        <details><summary data-i18n="t4.q2">What is out-of-sample testing?</summary><p data-i18n="t4.a2">Fitting the rules on one period and then running them, unchanged, on a later period you did not use. The later result is the honest one.</p></details>
+        <details><summary data-i18n="t4.q3">Does a high risk score mean the strategy is bad?</summary><p data-i18n="t4.a3">No. It means the evidence is weak. Many good strategies start with weak evidence and earn trust through live results and more data.</p></details>
+        <details><summary data-i18n="t4.q4">Do you compute a deflated Sharpe ratio?</summary><p data-i18n="t4.a4">No. That needs the full return series and a stated number of trials; this page works from the summary you type. It says so rather than pretending.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="more">
+    <div class="wrap">
+      <div class="section-head" style="margin-bottom:20px">
+        <span class="eyebrow" data-i18n="tc.tools">Free tools</span>
+        <h2 data-i18n="tc.more">More free tools</h2>
+        <p data-i18n="tc.moreSub">Five calculators. No sign-up, no upload, no tracking of what you type.</p>
+      </div>
+      <div class="tool-cards">
+        <div class="tool-card"><h3 data-i18n="tc.f1">MDD calculator</h3><p data-i18n="t1.lede">How deep did the curve fall — and how long until it came back?</p><a href="/mdd-calculator" data-i18n="tc.open">Open</a></div>
+        <div class="tool-card"><h3 data-i18n="tc.f2">Trading cost calculator</h3><p data-i18n="t2.lede">Every round trip pays commission twice, tax once and slippage twice.</p><a href="/trading-cost-calculator" data-i18n="tc.open">Open</a></div>
+        <div class="tool-card"><h3 data-i18n="tc.f3">Profit factor calculator</h3><p data-i18n="t3.lede">Profit factor is gross profit divided by gross loss.</p><a href="/profit-factor-calculator" data-i18n="tc.open">Open</a></div>
+        <div class="tool-card"><h3 data-i18n="tc.f5">CSV backtest analyzer</h3><p data-i18n="t5.lede">Drop in a trade history and get a summary in your browser.</p><a href="/csv-backtest-analyzer" data-i18n="tc.open">Open</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2 data-i18n="tc.ctaTitle">Let the full audit read the whole record</h2>
+          <p data-i18n="tc.ctaBody">These calculators take the numbers you type. The full auditor takes your file.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="/#analyze" data-i18n="tc.ctaBtn">Open the full audit — free</a>
+          <a class="btn btn-ghost" href="/?sample=executions" data-i18n="tc.ctaSample">See a sample audit</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="/" style="margin-bottom:4px"><span class="brand-name">QUANT STRATEGY AUDITOR<small data-i18n="brand.by">by MBENT</small></span></a>
+        <p data-i18n="tc.footerBlurb">A private, in-browser audit for trading records and backtests. Built by MBENT as analysis software — not an investment adviser, not a broker, not a fund.</p>
+      </div>
+      <div class="foot-links">
+        <a href="/mdd-calculator" data-i18n="tc.f1">MDD calculator</a>
+        <a href="/trading-cost-calculator" data-i18n="tc.f2">Trading cost calculator</a>
+        <a href="/profit-factor-calculator" data-i18n="tc.f3">Profit factor calculator</a>
+        <a href="/overfitting-checker" data-i18n="tc.f4">Overfitting checker</a>
+        <a href="/csv-backtest-analyzer" data-i18n="tc.f5">CSV backtest analyzer</a>
+        <a href="/privacy" data-i18n="tc.privacy">Privacy</a>
+        <a href="/terms" data-i18n="tc.terms">Terms</a>
+        <a href="mailto:contact@mbent.co.kr" data-i18n="tc.contact">Contact</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span data-i18n="tc.legal">© 2026 MBENT. Analysis software only. Past performance does not guarantee future results.</span>
+      <span data-i18n="footer.made">Seoul · worldwide</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/i18n.js"></script>
+<script src="/js/tools-i18n.js"></script>
+<script src="/js/tools.js"></script>
+</body>
+</html>

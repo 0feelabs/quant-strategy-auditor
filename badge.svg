@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="36" viewBox="0 0 320 36" role="img" aria-label="Statistical Audit Summary — QUANT STRATEGY AUDITOR">
+  <title>Statistical Audit Summary — QUANT STRATEGY AUDITOR</title>
+  <rect x="0.5" y="0.5" width="319" height="35" rx="5" fill="#FAF7EF" stroke="#E4DCC9"/>
+  <path d="M230.5 0.5 H314 a5 5 0 0 1 5 5 V30.5 a5 5 0 0 1 -5 5 H230.5 Z" fill="#1F4D3D"/>
+  <path d="M12 21.5 l4.4 4.4 7.6-9.4" stroke="#1F4D3D" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="31" y="14.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="8" letter-spacing="1.1" fill="#6B7B74">STATISTICAL AUDIT SUMMARY</text>
+  <text x="31" y="28" font-family="Georgia,'Iowan Old Style','Times New Roman',serif" font-size="12.5" letter-spacing="0.2" fill="#16302A">QUANT STRATEGY AUDITOR</text>
+  <text x="275" y="21.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="9.5" letter-spacing="1.4" fill="#F4EAD6">MBENT</text>
+</svg>

@@ -1,0 +1,16 @@
+{
+  "name": "quant-strategy-auditor",
+  "version": "1.0.0",
+  "description": "Browser-side audit of a trading record or backtest: return, drawdown, profit factor, cost stress and an overfitting checklist. Zero dependencies, nothing uploaded. Analysis software, not investment advice.",
+  "main": "js/engine.js",
+  "files": ["js/engine.js", "js/tools.js"],
+  "scripts": {
+    "test": "node test/engine.test.js && node test/tools.test.js",
+    "serve": "python3 -m http.server 8000"
+  },
+  "keywords": ["backtest", "drawdown", "profit-factor", "trading-journal", "quant", "csv", "privacy", "browser"],
+  "homepage": "https://quant-auditor.pages.dev",
+  "repository": {"type": "git", "url": "git+https://github.com/c01082234679-commits/quant-strategy-auditor.git"},
+  "license": "MIT",
+  "engines": {"node": ">=18"}
+}

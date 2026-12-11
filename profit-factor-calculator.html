@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profit Factor Calculator — win rate, payoff, expectancy | QUANT STRATEGY AUDITOR</title>
+<meta name="description" content="Free profit factor calculator. Enter wins and losses or paste a list of trade results to get profit factor, payoff ratio, expectancy per trade and the win rate you need to break even.">
+<link rel="canonical" href="https://quant-auditor.pages.dev/profit-factor-calculator">
+<meta name="theme-color" content="#FAF7EF">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QUANT STRATEGY AUDITOR">
+<meta property="og:title" content="Profit factor calculator — win rate, payoff, expectancy">
+<meta property="og:description" content="Profit factor, payoff ratio, expectancy per trade and the break-even win rate, from your own numbers.">
+<meta property="og:url" content="https://quant-auditor.pages.dev/profit-factor-calculator">
+<meta property="og:image" content="https://quant-auditor.pages.dev/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Profit factor calculator">
+<meta name="twitter:description" content="Win rate says almost nothing on its own. See profit factor and payoff together.">
+<meta name="twitter:image" content="https://quant-auditor.pages.dev/og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FAF7EF'/%3E%3Cpath d='M14 46 L26 34 L34 40 L50 20' stroke='%231F4D3D' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='50' cy='20' r='4' fill='%23A9823F'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Profit factor calculator",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "url": "https://quant-auditor.pages.dev/profit-factor-calculator",
+      "description": "Free calculator for profit factor, payoff ratio, expectancy per trade and the break-even win rate.",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+      "publisher": {"@type": "Organization", "name": "MBENT", "email": "contact@mbent.co.kr"}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://quant-auditor.pages.dev/"},
+        {"@type": "ListItem", "position": 2, "name": "Free tools", "item": "https://quant-auditor.pages.dev/#tools"},
+        {"@type": "ListItem", "position": 3, "name": "Profit factor calculator", "item": "https://quant-auditor.pages.dev/profit-factor-calculator"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "What is a good profit factor?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on how often you trade and what each trade costs. Frequent strategies need a higher profit factor to survive costs; a slow strategy can live with 1.2. Compare it against your own cost per trade, not against a headline number."}},
+        {"@type": "Question", "name": "My losses are zero — why does it show infinity?", "acceptedAnswer": {"@type": "Answer", "text": "Because division by zero has no finite answer. A record with no losing trade is usually too short to say anything, not perfect."}},
+        {"@type": "Question", "name": "Should the numbers be before or after costs?", "acceptedAnswer": {"@type": "Answer", "text": "Use net results per trade if you have them. If you enter gross numbers, subtract your cost per trade first or read the result as an upper bound."}},
+        {"@type": "Question", "name": "Does a high profit factor mean the strategy will keep working?", "acceptedAnswer": {"@type": "Answer", "text": "No. It describes the trades you entered, not the next ones."}}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body data-tool="pf">
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="/" aria-label="QUANT STRATEGY AUDITOR home">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="#F1EAD9"/>
+        <path d="M14 46 L26 34 L34 40 L50 20" stroke="#1F4D3D" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="50" cy="20" r="4" fill="#A9823F"/>
+      </svg>
+      <span class="brand-name">QUANT STRATEGY AUDITOR<small data-i18n="brand.by">by MBENT</small></span>
+    </a>
+    <nav class="nav tool-page-nav" aria-label="Main">
+      <a href="/#tools" data-i18n="tc.tools">Free tools</a>
+      <a href="/#how" data-i18n="nav.how">How it works</a>
+      <a href="/#faq" data-i18n="nav.faq">FAQ</a>
+    </nav>
+    <div class="head-actions">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="ko" aria-pressed="false">한국어</button>
+      </div>
+      <a href="/#analyze" class="btn btn-primary btn-sm" data-i18n="tc.auditCta">Run a free audit</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/" data-i18n="tc.home">Home</a><span>/</span>
+      <a href="/#tools" data-i18n="tc.crumb">Free tools</a><span>/</span>
+      <span data-i18n="t3.h1">Profit factor calculator</span>
+    </nav>
+  </div>
+
+  <section class="tool-hero">
+    <div class="wrap">
+      <span class="eyebrow" data-i18n="tc.tools">Free tools</span>
+      <h1 data-i18n="t3.h1">Profit factor calculator</h1>
+      <p class="lede" data-i18n="t3.lede">Profit factor is gross profit divided by gross loss. Enter your wins and losses — or paste the results of individual trades — to see profit factor, payoff ratio, expectancy per trade, and the win rate that only breaks even.</p>
+      <div class="chips">
+        <span class="chip"><span data-i18n="hero.chip1">100% in your browser</span></span>
+        <span class="chip"><span data-i18n="tc.freeChip">Free · no account</span></span>
+        <span class="chip"><span data-i18n="hero.chip2">No upload, no sign-up</span></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:6px">
+    <div class="wrap">
+      <div class="calc-grid">
+        <div class="calc-panel">
+          <div class="seg" role="group" aria-label="Input mode">
+            <label><input type="radio" name="pfMode" value="stats" checked><span data-i18n="t3.modeStats">Wins and losses</span></label>
+            <label><input type="radio" name="pfMode" value="list"><span data-i18n="t3.modeList">Paste trade results</span></label>
+          </div>
+
+          <div id="pfStatsBox">
+            <div class="field">
+              <label for="pfWins" data-i18n="t3.wins">Winning trades</label>
+              <input id="pfWins" type="number" min="0" step="1" value="60" data-run>
+            </div>
+            <div class="field">
+              <label for="pfAvgWin" data-i18n="t3.avgWin">Average win</label>
+              <input id="pfAvgWin" type="text" inputmode="decimal" value="1,250" data-run>
+            </div>
+            <div class="field">
+              <label for="pfLosses" data-i18n="t3.losses">Losing trades</label>
+              <input id="pfLosses" type="number" min="0" step="1" value="40" data-run>
+            </div>
+            <div class="field">
+              <label for="pfAvgLoss" data-i18n="t3.avgLoss">Average loss (positive)</label>
+              <input id="pfAvgLoss" type="text" inputmode="decimal" value="800" data-run>
+            </div>
+          </div>
+
+          <div id="pfListBox" hidden>
+            <div class="field">
+              <label for="pfList" data-i18n="t3.listLabel">Trade results, one per line</label>
+              <textarea id="pfList" data-run spellcheck="false">1250
+-800
+640
+-420
+980
+-760
+1130
+-510</textarea>
+              <div class="hint" data-i18n="t3.listHint">Net profit or loss per trade, e.g. 1250, -800, 640. Commas and currency signs are fine.</div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="costCurrency" data-i18n="f.currency">Currency label</label>
+            <select id="costCurrency"><option value="KRW">KRW</option><option value="USD">USD $</option><option value="EUR">EUR €</option><option value="JPY">JPY ¥</option><option value="NONE">—</option></select>
+          </div>
+          <div class="calc-actions">
+            <button type="button" class="btn btn-primary btn-sm" data-run-btn data-i18n="tc.calc">Calculate</button>
+          </div>
+        </div>
+
+        <div class="calc-out" id="pfOut" aria-live="polite"></div>
+      </div>
+      <p class="calc-note" data-i18n="tc.disclaimer">A statistics page for your own numbers — not investment advice, not a recommendation, not a forecast.</p>
+    </div>
+  </section>
+
+  <section class="block" style="background:var(--ivory-2)">
+    <div class="wrap">
+      <div class="section-head" style="margin-bottom:20px">
+        <span class="eyebrow" data-i18n="tc.guide">How it is calculated</span>
+        <h2 data-i18n="t3.howTitle">Why win rate alone says almost nothing</h2>
+      </div>
+      <div style="max-width:56em">
+        <p style="color:var(--ink-soft);margin-bottom:14px" data-i18n="t3.p1">Profit factor = sum of winning trades ÷ absolute sum of losing trades. A profit factor of 1.0 means the record breaks even before costs; 1.5 means 1.50 was earned for every 1.00 lost. Above 2.0 is strong for a strategy that trades often, and unremarkable for one that trades a few times a year.</p>
+        <p style="color:var(--ink-soft);margin-bottom:14px" data-i18n="t3.p2">A 30% win rate with a 3:1 payoff earns far more than a 70% win rate with a 0.3:1 payoff. The grid above shows the whole map: anywhere above 1.0 is profitable before costs, and the same profit factor can come from very different win rates.</p>
+        <p style="color:var(--ink-soft)" data-i18n="t3.p3">Expectancy per trade is the average result: win rate × average win − loss rate × average loss. If it is smaller than your cost per round trip, the strategy loses money in practice while looking profitable in the table.</p>
+      </div>
+
+      <div class="section-head" style="margin:34px 0 12px">
+        <h2 style="font-size:23px" data-i18n="tc.faq">Questions</h2>
+      </div>
+      <div class="faq">
+        <details open><summary data-i18n="t3.q1">What is a good profit factor?</summary><p data-i18n="t3.a1">It depends on how often you trade and what each trade costs. Frequent strategies need a higher profit factor to survive costs; a slow strategy can live with 1.2. Compare it against your own cost per trade, not against a headline number.</p></details>
+        <details><summary data-i18n="t3.q2">My losses are zero — why does it show infinity?</summary><p data-i18n="t3.a2">Because division by zero has no finite answer. A record with no losing trade is usually too short to say anything, not perfect.</p></details>
+        <details><summary data-i18n="t3.q3">Should the numbers be before or after costs?</summary><p data-i18n="t3.a3">Use net results per trade if you have them. If you enter gross numbers, subtract your cost per trade first or read the result as an upper bound.</p></details>
+        <details><summary data-i18n="t3.q4">Does a high profit factor mean the strategy will keep working?</summary><p data-i18n="t3.a4">No. It describes the trades you entered, not the next ones.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="more">
+    <div class="wrap">
+      <div class="section-head" style="margin-bottom:20px">
+        <span class="eyebrow" data-i18n="tc.tools">Free tools</span>
+        <h2 data-i18n="tc.more">More free tools</h2>
+        <p data-i18n="tc.moreSub">Five calculators. No sign-up, no upload, no tracking of what you type.</p>
+      </div>
+      <div class="tool-cards">
+        <div class="tool-card"><h3 data-i18n="tc.f1">MDD calculator</h3><p data-i18n="t1.lede">How deep did the curve fall — and how long until it came back?</p><a href="/mdd-calculator" data-i18n="tc.open">Open</a></div>
+        <div class="tool-card"><h3 data-i18n="tc.f2">Trading cost calculator</h3><p data-i18n="t2.lede">Every round trip pays commission twice, tax once and slippage twice.</p><a href="/trading-cost-calculator" data-i18n="tc.open">Open</a></div>
+        <div class="tool-card"><h3 data-i18n="tc.f4">Overfitting checker</h3><p data-i18n="t4.lede">A backtest with many parameters is a hypothesis, not an edge.</p><a href="/overfitting-checker" data-i18n="tc.open">Open</a></div>
+        <div class="tool-card"><h3 data-i18n="tc.f5">CSV backtest analyzer</h3><p data-i18n="t5.lede">Drop in a trade history and get a summary in your browser.</p><a href="/csv-backtest-analyzer" data-i18n="tc.open">Open</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2 data-i18n="tc.ctaTitle">Let the full audit read the whole record</h2>
+          <p data-i18n="tc.ctaBody">These calculators take the numbers you type. The full auditor takes your file.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="/#analyze" data-i18n="tc.ctaBtn">Open the full audit — free</a>
+          <a class="btn btn-ghost" href="/?sample=executions" data-i18n="tc.ctaSample">See a sample audit</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="/" style="margin-bottom:4px"><span class="brand-name">QUANT STRATEGY AUDITOR<small data-i18n="brand.by">by MBENT</small></span></a>
+        <p data-i18n="tc.footerBlurb">A private, in-browser audit for trading records and backtests. Built by MBENT as analysis software — not an investment adviser, not a broker, not a fund.</p>
+      </div>
+      <div class="foot-links">
+        <a href="/mdd-calculator" data-i18n="tc.f1">MDD calculator</a>
+        <a href="/trading-cost-calculator" data-i18n="tc.f2">Trading cost calculator</a>
+        <a href="/profit-factor-calculator" data-i18n="tc.f3">Profit factor calculator</a>
+        <a href="/overfitting-checker" data-i18n="tc.f4">Overfitting checker</a>
+        <a href="/csv-backtest-analyzer" data-i18n="tc.f5">CSV backtest analyzer</a>
+        <a href="/privacy" data-i18n="tc.privacy">Privacy</a>
+        <a href="/terms" data-i18n="tc.terms">Terms</a>
+        <a href="mailto:contact@mbent.co.kr" data-i18n="tc.contact">Contact</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span data-i18n="tc.legal">© 2026 MBENT. Analysis software only. Past performance does not guarantee future results.</span>
+      <span data-i18n="footer.made">Seoul · worldwide</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/i18n.js"></script>
+<script src="/js/tools-i18n.js"></script>
+<script src="/js/tools.js"></script>
+</body>
+</html>

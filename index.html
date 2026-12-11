@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QUANT STRATEGY AUDITOR — Is your strategy's edge real?</title>
+<meta name="description" content="Upload a trade history or equity curve CSV and get an honest read on return, drawdown, win rate, profit factor, and how your edge holds up when fees, tax and slippage are 1.5× or 2×. Runs entirely in your browser — no upload, no sign-up.">
+<link rel="canonical" href="https://quant-auditor.pages.dev/">
+<meta name="theme-color" content="#FAF7EF">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QUANT STRATEGY AUDITOR">
+<meta property="og:title" content="QUANT STRATEGY AUDITOR — Is your strategy's edge real?">
+<meta property="og:description" content="A private, in-browser audit of your trading history: return, CAGR, max drawdown, recovery time, profit factor, and a 1.5×/2× cost stress test that exposes over-trading.">
+<meta property="og:url" content="https://quant-auditor.pages.dev/">
+<meta property="og:image" content="https://quant-auditor.pages.dev/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="QUANT STRATEGY AUDITOR">
+<meta name="twitter:description" content="Stress-test your own trading record against 2× costs — in your browser, nothing uploaded.">
+<meta name="twitter:image" content="https://quant-auditor.pages.dev/og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FAF7EF'/%3E%3Cpath d='M14 46 L26 34 L34 40 L50 20' stroke='%231F4D3D' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='50' cy='20' r='4' fill='%23A9823F'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "QUANT STRATEGY AUDITOR",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "url": "https://quant-auditor.pages.dev/",
+      "description": "A browser-based statistics tool that audits historical trading records and backtest results: return, CAGR, max drawdown, recovery period, win rate, profit factor, and cost stress tests at 1.5x and 2x fees, tax and slippage.",
+      "offers": [
+        {"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD"},
+        {"@type": "Offer", "name": "Pro", "price": "19", "priceCurrency": "USD"},
+        {"@type": "Offer", "name": "Developer", "price": "49", "priceCurrency": "USD"},
+        {"@type": "Offer", "name": "Business", "price": "199", "priceCurrency": "USD"}
+      ],
+      "publisher": {"@type": "Organization", "name": "MBENT", "email": "contact@mbent.co.kr"}
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "Is this investment advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. It analyzes a history you already have. It never recommends a security, a direction, or a trade."}},
+        {"@type": "Question", "name": "Do you store my trading data?", "acceptedAnswer": {"@type": "Answer", "text": "No. The analysis runs in your browser. Your file is not uploaded, not stored, and not sent to any server."}},
+        {"@type": "Question", "name": "What files can I load?", "acceptedAnswer": {"@type": "Answer", "text": "A CSV of executions (date, symbol, side, quantity, price), closed trades (entry/exit or PnL), or an equity curve (date, equity). Three sample files are included."}}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="sr-only" href="#analyze" data-i18n="a11y.skip">Skip to the analyzer</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="#top" aria-label="QUANT STRATEGY AUDITOR home">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="#F1EAD9"/>
+        <path d="M14 46 L26 34 L34 40 L50 20" stroke="#1F4D3D" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="50" cy="20" r="4" fill="#A9823F"/>
+      </svg>
+      <span class="brand-name">QUANT STRATEGY AUDITOR<small data-i18n="brand.by">by MBENT</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#tools" data-i18n="nav.tools">Free tools</a>
+      <a href="#how" data-i18n="nav.how">How it works</a>
+      <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <div class="head-actions">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="ko" aria-pressed="false">한국어</button>
+      </div>
+      <a href="#analyze" class="btn btn-primary btn-sm" data-i18n="nav.cta">Run a free audit</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow" data-i18n="hero.eyebrow">Strategy due diligence, in one file</span>
+        <h1 data-i18n-html="hero.h1">Was your edge real — <br>or just a <em>lucky curve?</em></h1>
+        <p class="lede" data-i18n="hero.lede">Upload your trade history or backtest result and get the numbers that survive contact with reality: net return, CAGR, max drawdown, recovery time, win rate, profit factor — and what is left of the edge when fees, tax and slippage double.</p>
+        <div class="hero-cta">
+          <a href="#analyze" class="btn btn-primary" data-i18n="hero.cta1">Audit my trades — free</a>
+          <button type="button" class="btn btn-ghost" id="heroSample" data-i18n="hero.cta2">Try a sample file</button>
+        </div>
+        <div class="chips">
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7z"/></svg><span data-i18n="hero.chip1">100% in your browser</span></span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><span data-i18n="hero.chip2">No upload, no sign-up</span></span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19h16M7 15l4-4 3 2 5-6"/></svg><span data-i18n="hero.chip3">Cost stress at 1.5× / 2×</span></span>
+        </div>
+        <p class="hero-note" data-i18n="hero.note">A statistics tool for your own records — not investment advice, and never a buy or sell signal.</p>
+      </div>
+
+      <aside class="mock" aria-hidden="true">
+        <div class="mock-top"><span>Strategy audit · sample</span><span class="mock-badge">IN-BROWSER</span></div>
+        <div class="mock-kpis">
+          <div class="mock-kpi"><span data-i18n="mock.k1">Net return</span><strong>+24.8%</strong></div>
+          <div class="mock-kpi"><span data-i18n="mock.k2">Max DD</span><strong class="neg">−11.2%</strong></div>
+          <div class="mock-kpi"><span data-i18n="mock.k3">2× costs</span><strong>+9.4%</strong></div>
+        </div>
+        <svg class="mock-chart" viewBox="0 0 380 140" role="img" aria-label="Illustrative equity curve">
+          <defs>
+            <linearGradient id="mg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#1F4D3D" stop-opacity=".22"/>
+              <stop offset="1" stop-color="#1F4D3D" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <g stroke="#EEE7D6" stroke-width="1">
+            <line x1="0" y1="30" x2="380" y2="30"/><line x1="0" y1="70" x2="380" y2="70"/><line x1="0" y1="110" x2="380" y2="110"/>
+          </g>
+          <path d="M0 108 L24 104 L46 100 L66 106 L88 92 L110 96 L132 84 L154 88 L176 70 L198 76 L220 60 L242 66 L264 48 L286 56 L308 38 L330 44 L352 24 L380 18 L380 140 L0 140 Z" fill="url(#mg)"/>
+          <path d="M0 108 L24 104 L46 100 L66 106 L88 92 L110 96 L132 84 L154 88 L176 70 L198 76 L220 60 L242 66 L264 48 L286 56 L308 38 L330 44 L352 24 L380 18" fill="none" stroke="#1F4D3D" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M0 112 L24 110 L46 108 L66 112 L88 104 L110 108 L132 100 L154 104 L176 94 L198 100 L220 90 L242 96 L264 84 L286 92 L308 80 L330 86 L352 74 L380 70" fill="none" stroke="#A9823F" stroke-width="1.6" stroke-dasharray="4 3"/>
+        </svg>
+        <div class="mock-foot"><span data-i18n="mock.legend1">— recorded costs</span><span data-i18n="mock.legend2">— at 2× costs</span></div>
+      </aside>
+    </div>
+  </section>
+
+  <hr class="hr-gold">
+
+  <section class="block analyzer" id="analyze">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="app.eyebrow">The audit</span>
+        <h2 data-i18n="app.title">Drop in your trading record</h2>
+        <p data-i18n="app.sub">Executions, closed trades, or an equity curve — any market, any currency, any broker. Parsing and math happen on your device.</p>
+      </div>
+
+      <div class="panel">
+        <div class="dropzone" id="dropzone" role="group" aria-labelledby="dzTitle">
+          <svg class="dz-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5l5 5"/><path d="M4 15v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></svg>
+          <h3 id="dzTitle" data-i18n="app.dropTitle">Drop a CSV here, or choose a file</h3>
+          <p data-i18n="app.dropHint">Up to 5 MB · UTF-8, comma / semicolon / tab · rows with a header line</p>
+          <div class="dz-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="browseBtn" data-i18n="app.browse">Choose CSV</button>
+            <input type="file" id="fileInput" accept=".csv,.txt,text/csv" hidden>
+          </div>
+          <div class="samples">
+            <span class="label" data-i18n="app.samples">No file handy? Load a sample:</span>
+            <button type="button" class="sample-btn" data-sample="executions" data-i18n="app.sample1">Executions · 115 round trips</button>
+            <button type="button" class="sample-btn" data-sample="closed" data-i18n="app.sample2">Closed trades</button>
+            <button type="button" class="sample-btn" data-sample="equity" data-i18n="app.sample3">Equity curve · 11 years</button>
+          </div>
+        </div>
+
+        <div class="settings" id="settings">
+          <div class="settings-grid">
+            <div class="field">
+              <label for="capital" data-i18n="app.capital">Starting capital</label>
+              <input id="capital" type="text" inputmode="decimal" value="10,000,000">
+              <div class="hint" data-i18n="app.capitalHint">Used for percentages and the equity curve.</div>
+            </div>
+            <div class="field">
+              <label for="currency" data-i18n="app.currency">Currency</label>
+              <select id="currency">
+                <option value="KRW">KRW ₩</option>
+                <option value="USD">USD $</option>
+                <option value="EUR">EUR €</option>
+                <option value="USDT">USDT</option>
+                <option value="JPY">JPY ¥</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="format" data-i18n="app.format">Input type</label>
+              <select id="format">
+                <option value="auto" data-i18n="app.formatAuto">Auto-detect</option>
+                <option value="fills" data-i18n="app.formatFills">Executions (fills)</option>
+                <option value="closed" data-i18n="app.formatClosed">Closed trades</option>
+                <option value="equity" data-i18n="app.formatEquity">Equity curve</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="commission" data-i18n="app.commission">Commission / side (bps)</label>
+              <input id="commission" type="number" min="0" step="0.1" value="1.5">
+              <div class="hint" data-i18n="app.commissionHint">0.015% = 1.5 bps. Applied only if your file has no fee column.</div>
+            </div>
+          </div>
+          <div class="settings-grid" style="margin-top:14px;grid-template-columns:1fr 1fr 1fr">
+            <div class="field">
+              <label for="tax" data-i18n="app.tax">Sell-side tax (bps)</label>
+              <input id="tax" type="number" min="0" step="0.1" value="0">
+              <div class="hint" data-i18n="app.taxHint">Korean equity sales: 20 bps (0.20%). Set 0 for US or crypto.</div>
+            </div>
+            <div class="field">
+              <label for="slippage" data-i18n="app.slippage">Slippage / side (bps)</label>
+              <input id="slippage" type="number" min="0" step="0.1" value="5">
+            </div>
+            <div class="field" id="pnlGrossField" hidden>
+              <label for="pnlGross" data-i18n="app.pnlBasis">PnL column</label>
+              <select id="pnlGross">
+                <option value="net" data-i18n="app.pnlNet">Net (after costs)</option>
+                <option value="gross" data-i18n="app.pnlGrossOpt">Gross (before costs)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="dataset" id="dataset" hidden>
+          <div class="dataset-top">
+            <span class="dataset-name" id="dsName">—</span>
+            <span class="dataset-meta" id="dsMeta">—</span>
+          </div>
+          <div class="cols" id="dsCols"></div>
+        </div>
+
+        <div class="runbar">
+          <button type="button" class="btn btn-gold" id="runBtn" disabled data-i18n="app.run">Run the audit</button>
+          <span class="status" id="status" role="status" data-i18n="app.statusIdle">Load a file to begin. Nothing leaves this browser tab.</span>
+        </div>
+      </div>
+
+      <div id="results" hidden></div>
+    </div>
+  </section>
+
+  <section class="block" id="how" style="background:var(--ivory-2)">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="how.eyebrow">Three steps</span>
+        <h2 data-i18n="how.title">Your broker already has the data. We read it back honestly.</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="n">01</div>
+          <h3 data-i18n="how.s1t">Export a CSV</h3>
+          <p data-i18n="how.s1b">From your broker, exchange, or backtest tool. Executions, closed trades, or a daily equity series all work.</p>
+        </div>
+        <div class="step">
+          <div class="n">02</div>
+          <h3 data-i18n="how.s2t">Load it here</h3>
+          <p data-i18n="how.s2b">The file is read by this page only. Columns are detected automatically, and you can set your own cost assumptions.</p>
+        </div>
+        <div class="step">
+          <div class="n">03</div>
+          <h3 data-i18n="how.s3t">Read what survives</h3>
+          <p data-i18n="how.s3b">Return, CAGR, MDD, recovery, win rate, profit factor, monthly returns — then the same numbers at 1.5× and 2× costs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="tools">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="tools.eyebrow">Free tools</span>
+        <h2 data-i18n="tools.title">Five free calculators for the numbers behind a strategy</h2>
+        <p data-i18n="tools.sub">Each one works on its own, in your browser, with nothing uploaded. Start with the number you distrust most.</p>
+      </div>
+      <div class="tool-cards">
+        <div class="tool-card"><h3 data-i18n="tools.t1">Max drawdown (MDD) calculator</h3><p data-i18n="tools.d1">Peak-to-trough fall, the gain needed to recover it, and how long the curve stayed underwater.</p><a href="/mdd-calculator" data-i18n="tools.open">Open calculator</a></div>
+        <div class="tool-card"><h3 data-i18n="tools.t2">Trading cost calculator</h3><p data-i18n="tools.d2">What commission, sell-side tax and slippage take per round trip, per year, and per unit of gross edge.</p><a href="/trading-cost-calculator" data-i18n="tools.open">Open calculator</a></div>
+        <div class="tool-card"><h3 data-i18n="tools.t3">Profit factor calculator</h3><p data-i18n="tools.d3">Win rate, payoff ratio and expectancy — the three numbers that decide whether a win rate means anything.</p><a href="/profit-factor-calculator" data-i18n="tools.open">Open calculator</a></div>
+        <div class="tool-card"><h3 data-i18n="tools.t4">Overfitting checker</h3><p data-i18n="tools.d4">Trades per tuned parameter, variants tried, out-of-sample decay and profit concentration, scored line by line.</p><a href="/overfitting-checker" data-i18n="tools.open">Open calculator</a></div>
+        <div class="tool-card"><h3 data-i18n="tools.t5">Backtest CSV analyzer</h3><p data-i18n="tools.d5">Drop in executions, closed trades or an equity curve for a summary, then continue into the full audit.</p><a href="/csv-backtest-analyzer" data-i18n="tools.open">Open calculator</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="pricing">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="pricing.eyebrow">Pricing</span>
+        <h2 data-i18n="pricing.title">Free while we validate. Small when it proves useful.</h2>
+        <p data-i18n="pricing.sub">Early access: every feature below is free right now. Paid tiers open with billing (PayPal) after the first customer interviews.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="plan">
+          <h3>Free</h3>
+          <div class="price">$0<small data-i18n="pricing.perMonth">/mo</small></div>
+          <ul>
+            <li data-i18n="pricing.f1">Full single-file audit</li>
+            <li data-i18n="pricing.f2">Executions, closed trades, equity curve</li>
+            <li data-i18n="pricing.f3">Cost stress 1.5× / 2×</li>
+            <li data-i18n="pricing.f4">Sample datasets</li>
+          </ul>
+          <a href="#analyze" class="btn btn-ghost" data-i18n="pricing.ctaFree">Start free</a>
+        </div>
+        <div class="plan featured">
+          <span class="tag" data-i18n="pricing.popular">Most used</span>
+          <h3>Pro</h3>
+          <div class="price">$19<small data-i18n="pricing.perMonth">/mo</small></div>
+          <ul>
+            <li data-i18n="pricing.p1">Everything in Free</li>
+            <li class="soon" data-i18n="pricing.p2">Saved audit history (roadmap)</li>
+            <li data-i18n="pricing.p3">PDF / CSV report export</li>
+            <li class="soon" data-i18n="pricing.p4">Strategy comparison (roadmap)</li>
+          </ul>
+          <a href="#contact" class="btn btn-primary" data-i18n="pricing.ctaPro">Join the waitlist</a>
+        </div>
+        <div class="plan">
+          <h3>Developer</h3>
+          <div class="price">$49<small data-i18n="pricing.perMonth">/mo</small></div>
+          <ul>
+            <li data-i18n="pricing.d1">Everything in Pro</li>
+            <li class="soon" data-i18n="pricing.d2">Audit API (roadmap)</li>
+            <li class="soon" data-i18n="pricing.d3">Batch audits (roadmap)</li>
+            <li class="soon" data-i18n="pricing.d4">Walk-forward checks (roadmap)</li>
+          </ul>
+          <a href="#contact" class="btn btn-ghost" data-i18n="pricing.ctaDev">Join the waitlist</a>
+        </div>
+        <div class="plan">
+          <h3>Business</h3>
+          <div class="price">$199<small data-i18n="pricing.perMonth">/mo</small></div>
+          <ul>
+            <li data-i18n="pricing.b1">Everything in Developer</li>
+            <li class="soon" data-i18n="pricing.b2">Team seats (roadmap)</li>
+            <li class="soon" data-i18n="pricing.b3">Custom report templates (roadmap)</li>
+            <li class="soon" data-i18n="pricing.b4">Priority support (roadmap)</li>
+          </ul>
+          <a href="#contact" class="btn btn-ghost" data-i18n="pricing.ctaBiz">Talk to us</a>
+        </div>
+      </div>
+      <div class="report-card">
+        <div>
+          <h3 data-i18n="pricing.reportTitle">One-off verification report — $19</h3>
+          <p data-i18n="pricing.reportBody">Send one strategy or one year of trades and get a written audit: methodology, cost sensitivity, drawdown analysis, and the questions a serious reviewer would ask. Delivered by email as PDF.</p>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <span class="report-price">$19</span>
+          <a href="#contact" class="btn btn-gold btn-sm" data-i18n="pricing.reportCta">Request a report</a>
+        </div>
+      </div>
+      <p class="plan-note" data-i18n="pricing.note">Prices are early hypotheses for willingness-to-pay, not an offer of investment services. No payment is taken on this page. Taxes and payment fees are shown before any charge.</p>
+    </div>
+  </section>
+
+  <section class="block" id="faq" style="background:var(--ivory-2)">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="faq.eyebrow">Questions</span>
+        <h2 data-i18n="faq.title">What this tool is — and what it refuses to be</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary data-i18n="faq.q1">Is this investment advice or a signal service?</summary>
+          <p data-i18n="faq.a1">No. It is a statistics tool for a trading record you already produced. It does not recommend a stock, a coin, a direction, or a time to trade, and it cannot place orders. Nothing here is a forecast.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.q2">Where does my file go?</summary>
+          <p data-i18n="faq.a2">Nowhere. The page reads the file with your browser's FileReader and computes everything in JavaScript on your device. There is no upload endpoint, no analytics on file contents, and no account. Closing the tab discards it.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.q3">What CSV shapes are supported?</summary>
+          <p data-i18n="faq.a3">Three: executions (date, symbol, side, quantity, price, optional fee/slippage), closed trades (entry/exit dates and prices, quantity, or a PnL column), and an equity curve (date, equity). Column names are matched in English and Korean.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.q4">What is the cost stress test?</summary>
+          <p data-i18n="faq.a4">It recomputes your entire record with commission, tax and slippage multiplied by 1.5× and 2×. If the edge disappears at 2×, the strategy is probably too sensitive to execution costs — often a sign of over-trading or an over-fitted backtest.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.q5">Is the robustness score a rating?</summary>
+          <p data-i18n="faq.a5">No. It is a transparent, additive checklist — sample size, cost resilience, drawdown, profit concentration — shown line by line so you can disagree with any part. It says nothing about future returns.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.q6">Which markets and currencies?</summary>
+          <p data-i18n="faq.a6">Any market that can produce a CSV: Korean equities and ETFs, US stocks and ETFs, crypto, futures. Currency is a display choice; returns are computed from your own numbers.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.q7">Do you keep my results?</summary>
+          <p data-i18n="faq.a7">No. Reports exist only in this tab. You can export the summary CSV or print to PDF yourself.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <div class="wrap contact-grid">
+      <div class="contact-info">
+        <span class="eyebrow" data-i18n="contact.eyebrow">Contact</span>
+        <h2 style="margin:12px 0 14px" data-i18n="contact.title">Tell us what you trade — and what you want checked.</h2>
+        <p data-i18n="contact.body">We are looking for the first ten users who will use this on a real strategy and tell us where it is wrong. Early users get the Pro tier free while we validate.</p>
+        <p data-i18n="contact.body2">For a one-off report, attach your CSV to the email and say which market and period it covers.</p>
+        <p><a class="mail" href="mailto:contact@mbent.co.kr">contact@mbent.co.kr</a></p>
+        <p style="font-size:12.5px;color:var(--muted)" data-i18n="contact.note">Payment (PayPal) is being connected. Nothing is charged from this page.</p>
+      </div>
+      <form class="contact-form" id="contactForm">
+        <div class="form-row">
+          <div class="field">
+            <label for="cName" data-i18n="contact.name">Name</label>
+            <input id="cName" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="cEmail" data-i18n="contact.email">Email</label>
+            <input id="cEmail" type="email" autocomplete="email" required>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:12px">
+          <label for="cPlan" data-i18n="contact.interest">Interested in</label>
+          <select id="cPlan">
+            <option data-i18n="contact.opt1">Free audit / feedback</option>
+            <option data-i18n="contact.opt2">Pro ($19/mo)</option>
+            <option data-i18n="contact.opt3">Developer ($49/mo)</option>
+            <option data-i18n="contact.opt4">Business ($199/mo)</option>
+            <option data-i18n="contact.opt5">One-off report ($19)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cMsg" data-i18n="contact.message">What should we check?</label>
+          <textarea id="cMsg" data-i18n-placeholder="contact.placeholder" placeholder="Market, period, strategy type, and the number you distrust most…"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="margin-top:14px;width:100%" data-i18n="contact.send">Open email draft</button>
+        <p class="form-note" data-i18n="contact.formNote">This form does not send anything to a server. It opens your email app with the message pre-filled.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="#top" style="margin-bottom:4px">
+          <span class="brand-name">QUANT STRATEGY AUDITOR<small data-i18n="brand.by">by MBENT</small></span>
+        </a>
+        <p data-i18n="footer.blurb">A private, in-browser audit for trading records and backtests. Built by MBENT as analysis software — not an investment adviser, not a broker, not a fund.</p>
+      </div>
+      <div class="foot-links">
+        <a href="#tools" data-i18n="nav.tools">Free tools</a>
+        <a href="#how" data-i18n="nav.how">How it works</a>
+        <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
+        <a href="privacy" data-i18n="footer.privacy">Privacy</a>
+        <a href="terms" data-i18n="footer.terms">Terms</a>
+        <a href="mailto:contact@mbent.co.kr" data-i18n="nav.contact">Contact</a>
+      </div>
+    </div>
+    <div class="foot-tools">
+      <span data-i18n="tools.eyebrow">Free tools</span>
+      <a href="/mdd-calculator" data-i18n="tools.t1">Max drawdown (MDD) calculator</a>
+      <a href="/trading-cost-calculator" data-i18n="tools.t2">Trading cost calculator</a>
+      <a href="/profit-factor-calculator" data-i18n="tools.t3">Profit factor calculator</a>
+      <a href="/overfitting-checker" data-i18n="tools.t4">Overfitting checker</a>
+      <a href="/csv-backtest-analyzer" data-i18n="tools.t5">Backtest CSV analyzer</a>
+    </div>
+    <div class="foot-bottom">
+      <span data-i18n="footer.legal">© 2026 MBENT. Analysis software only. Past performance does not guarantee future results.</span>
+      <span data-i18n="footer.made">Seoul · worldwide</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/i18n.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
