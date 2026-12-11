@@ -402,8 +402,8 @@
     var base = 'https://quant-auditor.pages.dev';
     var badge = base + '/badge.svg';
     var link = base + '/?utm_source=badge&utm_medium=readme';
-    var md = '[![Statistical Audit Summary — QUANT STRATEGY AUDITOR](' + badge + ')](' + link + ')';
-    var html = '<a href="' + link + '"><img src="' + badge + '" alt="Statistical Audit Summary — QUANT STRATEGY AUDITOR" width="320" height="36"></a>';
+    var md = '[![Statistical Audit Summary — powered by QUANT STRATEGY AUDITOR](' + badge + ')](' + link + ')';
+    var html = '<a href="' + link + '"><img src="' + badge + '" alt="Statistical Audit Summary — powered by QUANT STRATEGY AUDITOR" width="320" height="36"></a>';
     var parts = [];
     if (I.lang === 'ko') {
       parts.push('통계 검증 요약 — QUANT STRATEGY AUDITOR');
