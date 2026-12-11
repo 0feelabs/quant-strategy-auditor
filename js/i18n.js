@@ -166,6 +166,7 @@
       'footer.terms': 'Terms',
       'footer.legal': '© 2026 MBENT. Analysis software only. Past performance does not guarantee future results.',
       'footer.made': 'Seoul · worldwide',
+      'footer.github': 'Open source (MIT)',
 
       /* results */
       'res.reportTitle': 'Strategy audit',
@@ -467,6 +468,7 @@
       'footer.terms': '이용약관',
       'footer.legal': '© 2026 MBENT. 분석 소프트웨어입니다. 과거 성과가 미래 수익을 보장하지 않습니다.',
       'footer.made': '서울 · 전 세계',
+      'footer.github': '오픈소스 (MIT)',
 
       'res.reportTitle': '전략 검증 리포트',
       'res.verdictLabel': '강건성 점수(휴리스틱)',

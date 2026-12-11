@@ -39,6 +39,7 @@
     'tc.f4': 'Overfitting checker',
     'tc.f5': 'CSV backtest analyzer',
     'tc.freeChip': 'Free · no account',
+    'tc.github': 'Open source (MIT)',
 
     /* shared field labels */
     'f.capital': 'Capital (account size)',
@@ -297,6 +298,7 @@
     'tc.f4': '과최적화 검사기',
     'tc.f5': '백테스트 CSV 분석기',
     'tc.freeChip': '무료 · 계정 없음',
+    'tc.github': '오픈소스 (MIT)',
 
     'f.capital': '자본(계좌 규모)',
     'f.positionsize': '1회 포지션 비중 (자본 대비 %)',
