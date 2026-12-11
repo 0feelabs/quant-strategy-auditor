@@ -1,6 +1,6 @@
 # QUANT STRATEGY AUDITOR
 
-> A private, in-browser audit of a trading record or backtest result. Computes net return, CAGR, max drawdown, recovery period, win rate, profit factor, monthly/yearly returns, and a cost stress test at 1.5x and 2x fees, tax and slippage. The uploaded file never leaves the browser. Analysis software only; not investment advice and no buy/sell signals. Open-source engine (MIT): https://github.com/c01082234679-commits/quant-strategy-auditor
+> A private, in-browser audit of a trading record or backtest result. Computes net return, CAGR, max drawdown, recovery period, win rate, profit factor, monthly/yearly returns, and a cost stress test at 1.5x and 2x fees, tax and slippage. The uploaded file never leaves the browser. Analysis software only; not investment advice and no buy/sell signals. Open-source engine (MIT): https://github.com/0feelabs/quant-strategy-auditor
 
 ## Facts
 - Operator: MBENT (주식회사 엠비이엔티), Seoul, Republic of Korea. Contact: contact@mbent.co.kr

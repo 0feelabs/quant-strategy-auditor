@@ -10,7 +10,7 @@
   },
   "keywords": ["backtest", "drawdown", "profit-factor", "trading-journal", "quant", "csv", "privacy", "browser"],
   "homepage": "https://quant-auditor.pages.dev",
-  "repository": {"type": "git", "url": "git+https://github.com/c01082234679-commits/quant-strategy-auditor.git"},
+  "repository": {"type": "git", "url": "git+https://github.com/0feelabs/quant-strategy-auditor.git"},
   "license": "MIT",
   "engines": {"node": ">=18"}
 }

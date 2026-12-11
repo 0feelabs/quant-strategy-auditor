@@ -32,7 +32,7 @@ The site is plain static files: host the repository root on any static host (Git
 ## Quick start
 
 ```bash
-git clone https://github.com/c01082234679-commits/quant-strategy-auditor.git
+git clone https://github.com/0feelabs/quant-strategy-auditor.git
 cd quant-strategy-auditor
 python3 -m http.server 8000     # then open http://localhost:8000
 npm test                        # engine + calculator tests (Node 18+)
